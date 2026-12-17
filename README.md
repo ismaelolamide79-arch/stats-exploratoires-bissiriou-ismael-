@@ -1,70 +1,51 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Le test de Bechdel au cinéma : budget, recettes et évolution dans le temps
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Équipe :** [Prénom Nom] · Statistiques exploratoires · 17 décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+**Jeu de données :** bechdel ([fiche](catalogue/bechdel/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Nous avons voulu savoir si la place des femmes à l'écran, mesurée par le test de Bechdel, est liée à l'argent et à l'époque des films. Nos questions de départ : les films qui réussissent le test ont-ils un budget différent ? La réussite au test a-t-elle progressé entre 1970 et 2013 ? Un plus gros budget rapporte-t-il plus ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Données de FiveThirtyEight (W. Hickey, 2014), construites à partir de bechdeltest.com et de The-Numbers, sous licence CC BY 4.0. Une ligne correspond à un film, avec son résultat au test, son budget et ses recettes en dollars de 2013. Nous avons gardé [1 794] films après la préparation.
 
 ## Reproduire l'analyse
 
-```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
-pip install -r requirements.txt
-jupyter lab notebooks/analyse.ipynb
-```
+    git clone https://github.com/[pseudo]/stats-exploratoires-bissiriou-ismael.git
+    cd stats-exploratoires-bissiriou-ismael
+    pip install -r requirements.txt
+    jupyter lab notebooks/analyse.ipynb
 
 Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. **Les films qui échouent au test ont un budget plus élevé** : budget médian d'environ 45 M$ contre 30 M$ pour ceux qui le réussissent (test de Welch, p = [XX]). Mais les deux groupes se chevauchent beaucoup.
+2. **La réussite au test progresse avec le temps** : de 29 % des films en 1970-1989 à 48 % en 2000-2013 (khi-deux, p = [XX], V de Cramér = [XX]).
+3. **Un plus gros budget rapporte en général plus** : le lien entre budget et recettes mondiales est positif et moyen à fort (Spearman ρ = [XX]), avec une grande dispersion.
 
-1. 
-2. 
-3. 
+LIGNE DE L'IMAGE (voir plus bas)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+*Lecture : chaque point est un film. Le nuage monte de gauche à droite, donc les films à gros budget rapportent en général plus, mais à budget égal, les recettes varient beaucoup.*
 
 ## Limites
 
-- 
-- 
+- **Biais de sélection** : les films ont été notés par des internautes volontaires, et ce sont surtout des films américains à succès dont le budget est connu. Les résultats ne valent pas pour tous les films.
+- **Corrélation n'est pas causalité** : d'autres variables absentes du fichier, comme le genre du film (action, comédie…), peuvent expliquer à la fois le budget et le résultat au test.
+- **Le test de Bechdel est un critère minimal** : réussir le test ne garantit pas qu'un film représente bien les femmes.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+[Seul : « J'ai réalisé seul l'ensemble du notebook et du README. » 
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+J'ai utilisé Claude (Anthropic) comme assistant pendant tout le projet. 
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : [la citation exacte en bas de catalogue/bechdel/FICHE.md]
+- Code : code fourni dans le modèle du cours ; aucun code repris d'un autre site.
